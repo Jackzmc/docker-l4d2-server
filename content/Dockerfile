@@ -9,7 +9,10 @@ RUN apt-get update \
     && apt install -y lib32gcc-s1 curl
 
 # Setup user
-RUN groupadd --gid 1003 $USER && useradd --uid 1003 --gid 1003 $USER && mkdir /build && chown $USER /build
+RUN groupadd --gid 1003 $USER && useradd --uid 1003 --gid 1003 $USER \
+    && mkdir /build /home/$USER \
+    && chown $USER /build \
+    && chown $USER /home/$USER
 WORKDIR /build
 USER $USER
 
