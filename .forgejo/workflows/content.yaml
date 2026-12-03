@@ -1,9 +1,11 @@
 name: Build Content Image
 on: 
   workflow_dispatch:
+  schedule:
+    - cron: '0 9 */15 * *' # 1/2 month
   push:
     paths:
-      - .forgejo/contentyaml
+      - .forgejo/content.yaml
       - content/*
     
 env:
@@ -25,6 +27,7 @@ jobs:
           username: ${{ env.user }}
           password: ${{ secrets.REGISTRY_TOKEN }}
       - name: Login to Container Registry (github)
+        if: vars.GH_USER && secrets.GH_REGISTRY_TOKEN
         uses: https://git.jackz.me/actions/docker-login-action@v3
         with:
           registry: ghcr.io
@@ -42,3 +45,7 @@ jobs:
             ghcr.io/${{ env.user }}/${{ env.image }}-content:latest
           cache-from: type=registry,ref=${{ env.registry }}/${{ env.user }}/${{ env.image }}-content:buildcache
           cache-to: type=registry,ref=${{ env.registry }}/${{ env.user }}/${{ env.image }}-content:buildcache,mode=max
+  # Trigger build after content runs
+  build:
+    needs: [content]
+    uses: ./.forgejo/workflows/build.yml

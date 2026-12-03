@@ -1,14 +1,12 @@
 name: Build Server Image
 on: 
   workflow_dispatch:
+  workflow_call:
   push:
     paths:
       - .forgejo/workflows/build.yaml
       - base/*
-      - content/*
 
-# TODO: workflow_call?
-    
 env:
   # Image name
   image: srcds-l4d2
@@ -40,6 +38,7 @@ jobs:
           username: ${{ env.user }}
           password: ${{ secrets.REGISTRY_TOKEN }}
       - name: Login to Container Registry (github)
+        if: vars.GH_USER && secrets.GH_REGISTRY_TOKEN
         uses: https://git.jackz.me/actions/docker-login-action@v3
         with:
           registry: ghcr.io
