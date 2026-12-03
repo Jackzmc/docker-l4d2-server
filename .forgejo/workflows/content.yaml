@@ -58,4 +58,4 @@ jobs:
   # Trigger build after content runs
   build:
     needs: [content]
-    uses: ./.forgejo/workflows/build.yml
+    uses: ./.forgejo/workflows/build.yaml
