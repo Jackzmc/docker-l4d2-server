@@ -29,7 +29,7 @@ jobs:
             ${{ env.registry }}/${{ env.user }}/${{ env.image }}
             ghcr.io/${{ vars.GH_USER }}/${{ env.image }}
           tags: |
-            type=ref,event=branch
+            type=raw,value=latest
             type=sha
       - name: Login to Container Registry (local)
         uses: https://git.jackz.me/actions/docker-login-action@v3
