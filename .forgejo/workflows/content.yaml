@@ -10,7 +10,7 @@ on:
     
 env:
   # Image name
-  image: srcds-l4d2
+  image: srcds-l4d2-content
   tag: ${{ forgejo.ref_name }}
   user: jackz
   registry: git.jackz.me
