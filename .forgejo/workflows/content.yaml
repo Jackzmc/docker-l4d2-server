@@ -56,6 +56,6 @@ jobs:
           cache-from: type=registry,ref=${{ env.registry }}/${{ env.user }}/${{ env.image }}-content:buildcache
           cache-to: type=registry,ref=${{ env.registry }}/${{ env.user }}/${{ env.image }}-content:buildcache,mode=max
   # Trigger build after content runs
-  build:
+  trigger-build:
     needs: [content]
     uses: ./.forgejo/workflows/build.yaml
