@@ -1,5 +1,5 @@
 ARG CONTENT_IMG=git.jackz.me/jackz/srcds-l4d2-content:latest
-ARG DEBIAN_VERSION=bookworm
+ARG DEBIAN_VERSION=trixie
 
 FROM $CONTENT_IMG AS content
 FROM debian:$DEBIAN_VERSION-slim
@@ -12,7 +12,7 @@ ARG UID=1003
 ARG GID=$UID
 
 # Add non-root user
-RUN addgroup --gid $GID $USER && adduser --uid $UID --gid $GID $USER
+RUN groupadd --gid $GID $USER && useradd --uid $UID --gid $GID $USER
 
 # Copy content image files to this image
 COPY --chown=$USER --from=content \
