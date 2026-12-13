@@ -1,7 +1,26 @@
 name: Build Sourcemod Images
 on: 
-  workflow_dispatch:
   workflow_call:
+    inputs:
+      sourcemod_major:
+        description: 'Sourcemod Major (1.12, 1.13)'
+        required: false
+        default: '1.12'
+        type: string
+      sourcemod_build:
+        description: 'Sourcemod Build (####)'
+        required: true
+        type: number
+      metamod_major:
+        description: 'Metamod Major (1.12, 2.0)'
+        required: false
+        default: '1.12'
+        type: string
+      metamod_build:
+        description: 'Metamod Build (####)'
+        required: true
+        default: 1231
+        type: number
   push:
     paths:
       - .forgejo/workflows/sm.yaml
@@ -16,22 +35,19 @@ env:
   APPID: "222860"
 
 jobs:
+  versions:
+    runs-on: debian-latest
+    outputs:
+      matrix: ${{ steps.m.outputs.matrix }}
+    steps:
+      - id: m
+        run: ./gh-get-latest-release.sh
   build-sm:
     runs-on: debian-latest
     name: SM ${{ matrix.sm_major }}.0.${{ matrix.sm_build }} / MM ${{ matrix.mm_major }}.0.${{ matrix.mm_build }}
     strategy:
       fail-fast: false
-      matrix:
-        include: 
-          - sm_major: 1.12
-            sm_build: 7265
-            mm_major: 1.12
-            mm_build: 1231
-
-          - sm_major: 1.13
-            sm_build: 7503
-            mm_major: "2.0"
-            mm_build: 1494
+      matrix: ${{ fromJSON(needs.versions.outputs.matrix) }}
     steps:
       - name: Docker meta
         id: meta
