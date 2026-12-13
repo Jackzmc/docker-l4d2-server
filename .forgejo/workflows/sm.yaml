@@ -1,0 +1,65 @@
+env:
+  # Image name
+  image: srcds-l4d2
+  tag: ${{ forgejo.ref_name }}
+  user: jackz
+  registry: git.jackz.me
+  APPID: "222860"
+
+jobs:
+  build-sm:
+    runs-on: debian-latest
+    name: SM ${{ matrix.sourcemod }} / MM ${{ matrix.metamod }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include: 
+          - sm_major: 1.12
+            sm_build: 7266
+            mm_major: 1.12
+            mm_build: 7265
+          - sm_major: 1.13
+            sm_build: 7100
+            mm_major: 2.0
+            mm_build: 1494
+    steps:
+      - name: Docker meta
+        id: meta
+        uses: https://git.jackz.me/actions/docker-metadata-action@v6
+        with:
+          # list of Docker images to use as base name for tags
+          images: |
+            ${{ env.registry }}/${{ env.user }}/${{ env.image }}
+            ghcr.io/${{ vars.GH_USER }}/${{ env.image }}
+          # generate Docker tags based on the following events/attributes
+          tags: |
+            type=raw,value=sm-${{ matrix.sm_major }}.${{ matrix.sm_build }}
+            type=raw,value=sm-${{ matrix.sm_major }}
+            type=sha
+      - name: Login to Container Registry (local)
+        uses: https://git.jackz.me/actions/docker-login-action@v3
+        with:
+          registry: ${{ env.registry }}
+          username: ${{ env.user }}
+          password: ${{ secrets.REGISTRY_TOKEN }}
+      - name: Login to Container Registry (github)
+        if: vars.GH_USER && secrets.GH_REGISTRY_TOKEN
+        uses: https://git.jackz.me/actions/docker-login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ vars.GH_USER }}
+          password: ${{ secrets.GH_REGISTRY_TOKEN }}
+      - name: Set up Docker Buildx
+        uses: https://git.jackz.me/actions/docker-setup-buildx-action@v3
+      - name: Build and push
+        uses: https://git.jackz.me/actions/docker-build-push-action@v6
+        with:
+          file: sourcemod/Dockerfile
+          push: ${{ github.event_name != 'pull_request' }}
+          tags: ${{ steps.meta.outputs.tags }}
+          labels: ${{ steps.meta.outputs.labels }}
+          build-args: |
+            SOURCEMOD_MAJOR=${{ matrix.major }}.0
+            SOURCEMOD_BUILD=${{ matrix.major }}.0
+            METAMOD_MAJOR=${{ matrix.mm_major }}.0
+            METAMOD_BUILD=${{ matrix.mm_build }}.0

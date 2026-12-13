@@ -1,0 +1,15 @@
+services:
+  game:
+    build:
+      context: ..
+      dockerfile: ./sourcemod/Dockerfile
+      args:
+        - "SOURCEMOD_BUILD=7265"
+    volumes:
+      - "./test/addons:/addons"
+      - "./test/cfg:/cfg"
+      - "./test/sourcemod/plu/ins:/sourcemod/plugins"
+    command: /bin/bash
+    tty: true
+    stdin_open: true
+    attach: true
