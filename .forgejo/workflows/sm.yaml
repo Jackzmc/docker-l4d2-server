@@ -30,7 +30,7 @@ jobs:
 
           - sm_major: 1.13
             sm_build: 7503
-            mm_major: 2.0
+            mm_major: "2.0"
             mm_build: 1494
     steps:
       - name: Docker meta
