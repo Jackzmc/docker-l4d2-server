@@ -1,4 +1,6 @@
 FROM git.jackz.me/jackz/srcds-l4d2:latest
+# must match :latest
+ARG USER="steam" 
 ARG SOURCEMOD_MAJOR=1.12.0
 ARG SOURCEMOD_BUILD
 ARG METAMOD_MAJOR=1.12.0
@@ -28,7 +30,9 @@ RUN rm -r *.tar.gz; \
 EXPOSE 27015/udp
 
 WORKDIR $SERVER_DIR
-COPY sourcemod/docker-entrypoint.sh .
+USER root
+COPY --chown="$USER:$USER" sourcemod/docker-entrypoint.sh .
 RUN chmod +x docker-entrypoint.sh
+USER "$USER"
 ENTRYPOINT ["./docker-entrypoint.sh"]
 CMD ["./srcds_run", "-game", "left4dead2"]

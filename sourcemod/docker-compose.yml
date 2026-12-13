@@ -9,7 +9,7 @@ services:
       - "./test/addons:/addons"
       - "./test/cfg:/cfg"
       - "./test/sourcemod/plu/ins:/sourcemod/plugins"
-    # command: /bin/bash
+    command: /bin/bash
     tty: true
     stdin_open: true
     attach: true
