@@ -45,6 +45,7 @@ jobs:
   build-sm:
     runs-on: debian-latest
     name: SM ${{ matrix.sm_major }}.0.${{ matrix.sm_build }} / MM ${{ matrix.mm_major }}.0.${{ matrix.mm_build }}
+    needs: [versions]
     strategy:
       fail-fast: false
       matrix: ${{ fromJSON(needs.versions.outputs.matrix) }}
