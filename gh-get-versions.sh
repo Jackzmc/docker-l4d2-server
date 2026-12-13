@@ -55,4 +55,4 @@ matrix=$(jq -nc \
 
 
 echo "$matrix"
-echo "matrix=$matrix" >> "$FORGEJO_OUTPUT
+echo "matrix=$matrix" >> "$FORGEJO_OUTPUT"
