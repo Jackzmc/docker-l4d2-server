@@ -21,31 +21,37 @@ if [[ -d "/addons" ]]; then
     done
 fi
 if [[ -d "/sourcemod" ]]; then
-    echo Linking plugins
+    echo Linking sourcemod/plugins
     for src in /sourcemod/plugins/*.smx; do
         [ -e "$src" ] || continue
         ln -sfn "$src" "$BASE/addons/sourcemod/plugins/$(basename "$src")"
     done
 
-    echo Linking translations
+    echo Linking sourcemod/translations
     for src in /sourcemod/translations/*; do
         [ -e "$src" ] || continue
         ln -sfn "$src" "$BASE/addons/sourcemod/translations/$(basename "$src")"
     done
 
-    echo Linking gamedata
+    echo Linking sourcemod/extensions
+    for src in /sourcemod/extensions/*; do
+        [ -e "$src" ] || continue
+        ln -sfn "$src" "$BASE/addons/sourcemod/extensions/$(basename "$src")"
+    done
+
+    echo Linking sourcemod/gamedata
     for src in /sourcemod/gamedata/*; do
         [ -e "$src" ] || continue
         ln -sfn "$src" "$BASE/addons/sourcemod/gamedata/$(basename "$src")"
     done
 
-    echo Linking data
+    echo Linking sourcemod/data
     for src in /sourcemod/data/*; do
         [ -e "$src" ] || continue
         ln -sfn "$src" "$BASE/addons/sourcemod/data/$(basename "$src")"
     done
 
-    echo Linking configs
+    echo Linking sourcemod/configs
     for src in /sourcemod/configs/*; do
         [ -e "$src" ] || continue
         ln -sfn "$src" "$BASE/addons/sourcemod/configs/$(basename "$src")"
