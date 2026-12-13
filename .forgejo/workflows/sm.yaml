@@ -76,6 +76,7 @@ jobs:
           push: ${{ github.event_name != 'pull_request' }}
           tags: ${{ steps.meta.outputs.tags }}
           labels: ${{ steps.meta.outputs.labels }}
+          cache-from: type=registry,ref=${{ env.registry }}/${{ env.user }}/${{ env.image }}:buildcache
           build-args: |
             SOURCEMOD_MAJOR=${{ matrix.cfg.sm_major }}.0
             SOURCEMOD_BUILD=${{ matrix.cfg.sm_build }}
