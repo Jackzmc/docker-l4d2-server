@@ -56,7 +56,8 @@ jobs:
     needs: [versions]
     strategy:
       fail-fast: false
-      matrix: ${{ fromJSON(needs.versions.outputs.matrix) }}
+      matrix:
+        cfg: ${{ fromJSON(needs.versions.outputs.matrix) }}
     steps:
       - name: Docker meta
         id: meta
@@ -68,8 +69,8 @@ jobs:
             ghcr.io/${{ vars.GH_USER }}/${{ env.image }}
           # generate Docker tags based on the following events/attributes
           tags: |
-            type=raw,value=sm-${{ matrix.sm_major }}.${{ matrix.sm_build }}
-            type=raw,value=sm-${{ matrix.sm_major }}
+            type=raw,value=sm-${{ matrix.cfg.sm_major }}.${{ matrix.cfg.sm_build }}
+            type=raw,value=sm-${{ matrix.cfg.sm_major }}
             type=sha,prefix=sm-
       - name: Login to Container Registry (local)
         uses: https://git.jackz.me/actions/docker-login-action@v3
