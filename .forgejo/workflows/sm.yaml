@@ -1,26 +1,8 @@
 name: Build Sourcemod Images
 on: 
   workflow_call:
-    inputs:
-      sourcemod_major:
-        description: 'Sourcemod Major (1.12, 1.13)'
-        required: false
-        default: '1.12'
-        type: string
-      sourcemod_build:
-        description: 'Sourcemod Build (####)'
-        required: true
-        type: number
-      metamod_major:
-        description: 'Metamod Major (1.12, 2.0)'
-        required: false
-        default: '1.12'
-        type: string
-      metamod_build:
-        description: 'Metamod Build (####)'
-        required: true
-        default: 1231
-        type: number
+  schedule:
+    - cron: '0 0 * * 0' # every week
   push:
     paths:
       - .forgejo/workflows/sm.yaml
