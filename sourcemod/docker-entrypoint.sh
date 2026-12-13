@@ -1,7 +1,7 @@
 #!/bin/bash
 BASE=/server/left4dead2/
-echo Linking cfg
 if [[ -d "/cfg" ]]; then 
+    echo Linking cfg
     for src in /cfg/*; do
         [ -e "$src" ] || continue
         ln -sfn "$src" "$BASE/cfg/$(basename "$src")"
@@ -51,4 +51,4 @@ if [[ -d "/sourcemod" ]]; then
         ln -sfn "$src" "$BASE/addons/sourcemod/configs/$(basename "$src")"
     done
 fi
-"$@"
+./srcds_run -game left4dead2 "$@"

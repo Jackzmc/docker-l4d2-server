@@ -11,6 +11,8 @@ RUN if [ -z "${METAMOD_BUILD}" ]; then echo Missing METAMOD_BUILD; exit 1; fi
 
 WORKDIR /server/left4dead2
 
+ENV SOURCEMOD_VERSION=$SOURCEMOD_MAJOR.0.$SOURCEMOD_BUILD
+ENV METAMOD_VERSION=$METAMOD_MAJOR.0.$METAMOD_BUILD
 ENV METAMOD_URL="https://github.com/alliedmodders/metamod-source/releases/download/${METAMOD_MAJOR}.${METAMOD_BUILD}/mmsource-${METAMOD_MAJOR}-git${METAMOD_BUILD}-linux.tar.gz"
 ENV SOURCEMOD_URL="https://github.com/alliedmodders/sourcemod/releases/download/${SOURCEMOD_MAJOR}.${SOURCEMOD_BUILD}/sourcemod-${SOURCEMOD_MAJOR}-git${SOURCEMOD_BUILD}-linux.tar.gz"
 
@@ -35,4 +37,4 @@ COPY --chown="$USER:$USER" sourcemod/docker-entrypoint.sh .
 RUN chmod +x docker-entrypoint.sh
 USER "$USER"
 ENTRYPOINT ["./docker-entrypoint.sh"]
-CMD ["./srcds_run", "-game", "left4dead2"]
+CMD []
