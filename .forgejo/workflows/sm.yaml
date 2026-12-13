@@ -49,7 +49,7 @@ jobs:
           filter: blob:none
       - id: m
         name: Fetch Versions
-        run: ./gh-get-versions.sh
+        run: chmod +x ./gh-get-versions.sh && ./gh-get-versions.sh
   build-sm:
     runs-on: debian-latest
     name: SM ${{ matrix.sm_major }}.0.${{ matrix.sm_build }} / MM ${{ matrix.mm_major }}.0.${{ matrix.mm_build }}
