@@ -28,6 +28,7 @@ RUN rm -r *.tar.gz; \
 EXPOSE 27015/udp
 
 WORKDIR $SERVER_DIR
-COPY sourcemod/docker-entrypoint.sh .
+COPY --chown sourcemod/docker-entrypoint.sh .
+RUN chmod +x sourcemod/docker-entrypoint.sh
 ENTRYPOINT ["./docker-entrypoint.sh"]
 CMD ["./srcds_run", "-game", "left4dead2"]
