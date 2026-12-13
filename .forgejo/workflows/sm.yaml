@@ -40,8 +40,16 @@ jobs:
     outputs:
       matrix: ${{ steps.m.outputs.matrix }}
     steps:
+      - name: Checkout
+        uses: https://git.jackz.me/actions/checkout@v5
+        with:
+          sparse-checkout: |
+            gh-get-versions.sh
+          sparse-checkout-cone-mode: false
+          filter: blob:none
       - id: m
-        run: ./gh-get-latest-release.sh
+        name: Fetch Versions
+        run: ./gh-get-versions.sh
   build-sm:
     runs-on: debian-latest
     name: SM ${{ matrix.sm_major }}.0.${{ matrix.sm_build }} / MM ${{ matrix.mm_major }}.0.${{ matrix.mm_build }}

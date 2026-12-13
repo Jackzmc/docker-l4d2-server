@@ -3,15 +3,15 @@ set -euo pipefail
 SM_REPO="alliedmodders/sourcemod"
 MM_REPO="alliedmodders/metamod-source"
 
-# MM_STABLE=$(curl -fsSL "https://api.github.com/repos/$MM_REPO/releases/latest" \
-#     | jq -r '.tag_name' 2>/dev/null || true)
-# MM_DEV=$(curl -fsSL "https://api.github.com/repos/$MM_REPO/releases?per_page=100" \
-#     | jq -r 'map(select(.prerelease)) | sort_by(.published_at) | last | .tag_name // ""')
+MM_STABLE=$(curl -fsSL "https://api.github.com/repos/$MM_REPO/releases/latest" \
+    | jq -r '.tag_name' 2>/dev/null || true)
+MM_DEV=$(curl -fsSL "https://api.github.com/repos/$MM_REPO/releases?per_page=100" \
+    | jq -r 'map(select(.prerelease)) | sort_by(.published_at) | last | .tag_name // ""')
 
-# SM_STABLE=$(curl -fsSL "https://api.github.com/repos/$SM_REPO/releases/latest" \
-#     | jq -r '.tag_name' 2>/dev/null || true)
-# SM_DEV=$(curl -fsSL "https://api.github.com/repos/$SM_REPO/releases?per_page=100" \
-#     | jq -r 'map(select(.prerelease)) | sort_by(.published_at) | last | .tag_name // ""')
+SM_STABLE=$(curl -fsSL "https://api.github.com/repos/$SM_REPO/releases/latest" \
+    | jq -r '.tag_name' 2>/dev/null || true)
+SM_DEV=$(curl -fsSL "https://api.github.com/repos/$SM_REPO/releases?per_page=100" \
+    | jq -r 'map(select(.prerelease)) | sort_by(.published_at) | last | .tag_name // ""')
 
 
 MM_STABLE=1.12.0.1231
