@@ -1,5 +1,4 @@
-ARG NAMESPACE=jackzmc
-FROM $NAMESPACE/srcds-l4d2:base
+FROM git.jackz.me/jackz/srcds-l4d2:latest
 ARG SOURCEMOD_MAJOR=1.12.0
 ARG SOURCEMOD_BUILD
 ARG METAMOD_MAJOR=1.12.0
