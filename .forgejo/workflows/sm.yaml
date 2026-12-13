@@ -45,7 +45,7 @@ jobs:
           tags: |
             type=raw,value=sm-${{ matrix.sm_major }}.${{ matrix.sm_build }}
             type=raw,value=sm-${{ matrix.sm_major }}
-            type=sha
+            type=sha,prefix=sm-
       - name: Login to Container Registry (local)
         uses: https://git.jackz.me/actions/docker-login-action@v3
         with:
