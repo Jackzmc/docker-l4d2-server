@@ -52,7 +52,7 @@ jobs:
         run: chmod +x ./sourcemod/gh-get-versions.sh && ./sourcemod/gh-get-versions.sh
   build-sm:
     runs-on: debian-latest
-    name: SM ${{ matrix.sm_major }}.0.${{ matrix.sm_build }} / MM ${{ matrix.mm_major }}.0.${{ matrix.mm_build }}
+    name: SM ${{ matrix.cfg.sm_major }}.0.${{ matrix.cfg.sm_build }} / MM ${{ matrix.cfg.mm_major }}.0.${{ matrix.cfg.mm_build }}
     needs: [versions]
     strategy:
       fail-fast: false
