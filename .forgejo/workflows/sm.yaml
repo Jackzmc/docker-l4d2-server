@@ -95,7 +95,7 @@ jobs:
           tags: ${{ steps.meta.outputs.tags }}
           labels: ${{ steps.meta.outputs.labels }}
           build-args: |
-            SOURCEMOD_MAJOR=${{ matrix.sm_major }}.0
-            SOURCEMOD_BUILD=${{ matrix.sm_build }}
-            METAMOD_MAJOR=${{ matrix.mm_major }}.0
-            METAMOD_BUILD=${{ matrix.mm_build }}
+            SOURCEMOD_MAJOR=${{ matrix.cfg.sm_major }}.0
+            SOURCEMOD_BUILD=${{ matrix.cfg.sm_build }}
+            METAMOD_MAJOR=${{ matrix.cfg.mm_major }}.0
+            METAMOD_BUILD=${{ matrix.cfg.mm_build }}
