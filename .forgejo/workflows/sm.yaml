@@ -18,7 +18,7 @@ env:
 jobs:
   build-sm:
     runs-on: debian-latest
-    name: SM ${{ matrix.sm_major }}.0.${{ matrix.sm_build }} / MM ${{ matrix.mm_major }}.0.{{ matrix.mm_build }}
+    name: SM ${{ matrix.sm_major }}.0.${{ matrix.sm_build }} / MM ${{ matrix.mm_major }}.0.${{ matrix.mm_build }}
     strategy:
       fail-fast: false
       matrix:
