@@ -27,7 +27,8 @@ RUN tar xfz sm.tar.gz && tar xfz mm.tar.gz
 # Cleanup
 RUN rm -r *.tar.gz; \
     # we don't need to include this
-    rm -r /server/left4dead2/addons/sourcemod/scripting
+    rm -r /server/left4dead2/addons/sourcemod/scripting; \
+    rm -r /server/left4dead2/addons/sourcemod/data;
 
 EXPOSE 27015/udp
 
