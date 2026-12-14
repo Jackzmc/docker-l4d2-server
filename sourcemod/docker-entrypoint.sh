@@ -20,6 +20,13 @@ if [[ -d "/addons" ]]; then
         ln -sfn "$src" "$BASE/addons/$(basename "$src")"
     done
 fi
+if [[ -d "/metamod" ]]; then
+    echo Linking metamod
+    for src in /metamod/*; do
+        [ -e "$src" ] || continue
+        ln -sfn "$src" "$BASE/addons/metamod/$(basename "$src")"
+    done
+fi
 if [[ -d "/sourcemod" ]]; then
     echo Linking sourcemod/plugins
     for src in /sourcemod/plugins/*.smx; do

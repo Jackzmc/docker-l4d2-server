@@ -6,13 +6,13 @@ The sourcemod and meta version can be retrieved from `SOURCEMOD_VERSION` and `ME
 
 ## Mounts
 
-User can mount these folders:
+User can mount these folders, and they will symlink their contents to the indicated destinations:
+
 * `/cfg` -> `/server/left4dead2/cfg/`
 * `/cfg/sourcemod` -> `/server/left4dead2/cfg/sourcemod`
 * `/addons` -> `/server/left4dead2/addons/`
+* `/metamod` -> `/server/left4dead2/addons/metamod/`
 * `/sourcemod/{configs,extensions,data,gamedata,plugins,translations}` -> `/server/left4dead2/addons/sourcemod/`
-
-Files in those mounts are symlinked on start to their correct folders
 
 If you want to persist logs, you can mount `/server/left4dead2/addons/sourcemod/logs`
 
